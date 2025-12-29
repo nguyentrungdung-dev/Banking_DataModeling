@@ -1,0 +1,118 @@
+# ============================================================================
+# Banking Data Warehouse - Docker Compose Configuration
+# Purpose: Local development and testing environment
+# ============================================================================
+# 
+# IMPORTANT: This configuration is for local development only.
+# For production deployment to AWS RDS, use the provided DDL scripts
+# and connect to your RDS instance directly.
+#
+# Usage:
+#   docker-compose up -d          # Start services
+#   docker-compose down           # Stop services
+#   docker-compose down -v        # Stop and remove volumes (data loss!)
+#   docker-compose logs -f        # Follow logs
+#
+# ============================================================================
+
+services:
+  # ==========================================================================
+  # PostgreSQL Database (simulating AWS RDS PostgreSQL)
+  # ==========================================================================
+  postgres:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: banking_dw_postgres
+    restart: unless-stopped
+    
+    # Environment configuration
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-banking_dw}
+      POSTGRES_USER: ${POSTGRES_USER:-dw_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    
+    # Port mapping (using 5433 to avoid conflict with local PostgreSQL)
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    
+    # Persistent storage
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../sql/ddl:/docker-entrypoint-initdb.d:ro
+      - ../data/sample:/app/data/sample:ro
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+    
+    # Health check
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dw_admin} -d ${POSTGRES_DB:-banking_dw}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    networks:
+      - banking_dw_network
+
+  # ==========================================================================
+  # Data Loader Service (for sample data population)
+  # ==========================================================================
+  data_loader:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.loader
+    container_name: banking_dw_loader
+    
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${POSTGRES_DB:-banking_dw}
+      DB_USER: ${POSTGRES_USER:-dw_admin}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    
+    volumes:
+      - ../scripts:/app/scripts:ro
+      - ../data/sample:/app/data/sample:ro
+    
+    depends_on:
+      postgres:
+        condition: service_healthy
+    
+    networks:
+      - banking_dw_network
+    
+    # Run once and exit
+    restart: "no"
+    command: ["python3", "/app/scripts/generate_sample_data.py"]
+
+# ==========================================================================
+# Networks
+# ==========================================================================
+networks:
+  banking_dw_network:
+    driver: bridge
+    name: banking_dw_network
+
+# ==========================================================================
+# Volumes
+# ==========================================================================
+volumes:
+  postgres_data:
+    driver: local
+    name: banking_dw_postgres_data
+

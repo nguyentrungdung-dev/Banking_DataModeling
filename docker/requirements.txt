@@ -1,0 +1,17 @@
+# Python dependencies for data loading and generation
+# Banking Data Warehouse Project
+
+# Database connectivity
+psycopg2-binary==2.9.9
+
+# Data generation and manipulation
+faker==22.0.0
+pandas==2.1.4
+numpy==1.26.3
+
+# Configuration management
+python-dotenv==1.0.0
+
+# Progress bars for long-running operations
+tqdm==4.66.1
+

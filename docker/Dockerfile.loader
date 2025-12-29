@@ -1,0 +1,33 @@
+# ============================================================================
+# Banking Data Warehouse - Data Loader Container
+# Purpose: Container for generating and loading sample data
+# ============================================================================
+
+FROM python:3.11-slim
+
+# Labels
+LABEL maintainer="Data Engineering Team"
+LABEL purpose="Sample Data Generation and Loading"
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq-dev \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create application directory
+WORKDIR /app
+
+# Copy requirements and install Python dependencies
+COPY docker/requirements.txt /app/
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy scripts
+COPY scripts/ /app/scripts/
+
+# Set permissions
+RUN chmod +x /app/scripts/*.py 2>/dev/null || true
+
+# Default command
+CMD ["python3", "/app/scripts/generate_sample_data.py"]
+
