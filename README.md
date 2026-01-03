@@ -386,12 +386,4 @@ When presenting this project in technical interviews:
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
----
-
-## Author
-
-**[Your Name]**  
-Data Engineer / Data Architect
-
-*This project demonstrates production-grade data warehouse design suitable for professional portfolios and technical interviews.*
 
