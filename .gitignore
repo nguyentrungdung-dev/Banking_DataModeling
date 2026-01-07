@@ -54,7 +54,7 @@ Thumbs.db
 docker-compose.override.yml
 
 # Data files (generated/sample data may be large)
-data/sample/*.csv
+# data/sample/*.csv  # Commented out - sample data is tracked for demo purposes
 data/sample/*.json
 data/export/
 *.sql.gz

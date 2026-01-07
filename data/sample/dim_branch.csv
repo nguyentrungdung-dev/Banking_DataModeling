@@ -1,0 +1,11 @@
+branch_key,branch_code,branch_name,branch_type,address_line_1,address_line_2,city,state_province,postal_code,country,region,district,latitude,longitude,phone_number,manager_name,employee_count,atm_count,size_tier,opening_date,closing_date,is_active
+1,BR-NYC-001,Manhattan Main Branch,Full Service,350 Park Avenue,,New York,NY,10022,United States,Northeast,New York Metro,40.7614,-73.9718,(212) 555-0100,John Smith,45,4,Flagship,2010-01-15,,True
+2,BR-NYC-002,Brooklyn Heights,Full Service,155 Montague Street,,Brooklyn,NY,11201,United States,Northeast,New York Metro,40.6936,-73.9924,(718) 555-0200,Sarah Johnson,12,2,Medium,2012-03-20,,True
+3,BR-BOS-001,Boston Financial District,Full Service,100 Federal Street,,Boston,MA,02110,United States,Northeast,Boston Metro,42.3554,-71.0565,(617) 555-0300,Michael Brown,25,3,Large,2011-06-01,,True
+4,BR-MIA-001,Miami Downtown,Full Service,200 Biscayne Blvd,,Miami,FL,33131,United States,Southeast,South Florida,25.7752,-80.1877,(305) 555-0400,Maria Garcia,20,2,Large,2013-09-15,,True
+5,BR-CHI-001,Chicago Loop,Full Service,111 South Wacker Drive,,Chicago,IL,60606,United States,Midwest,Chicago Metro,41.8793,-87.6365,(312) 555-0500,Robert Wilson,30,3,Flagship,2010-05-10,,True
+6,BR-LAX-001,Los Angeles Downtown,Full Service,333 South Grand Avenue,,Los Angeles,CA,90071,United States,West,Southern California,34.0524,-118.2539,(213) 555-0600,Jennifer Davis,35,4,Flagship,2010-08-01,,True
+7,BR-SFO-001,San Francisco Financial,Full Service,555 California Street,,San Francisco,CA,94104,United States,West,Bay Area,37.7923,-122.4038,(415) 555-0700,David Lee,28,3,Large,2011-03-15,,True
+8,BR-SEA-001,Seattle Downtown,Full Service,1301 Second Avenue,,Seattle,WA,98101,United States,West,Pacific Northwest,47.608,-122.3356,(206) 555-0800,Lisa Chen,22,2,Large,2012-11-01,,True
+9,BR-DAL-001,Dallas Downtown,Full Service,1717 Main Street,,Dallas,TX,75201,United States,Southwest,Texas,32.787,-96.798,(214) 555-0900,James Martinez,20,2,Large,2013-04-15,,True
+10,BR-ATL-001,Atlanta Midtown,Full Service,1100 Peachtree Street NE,,Atlanta,GA,30309,United States,Southeast,Atlanta Metro,33.7868,-84.383,(404) 555-1000,Patricia Taylor,18,2,Medium,2014-02-01,,True

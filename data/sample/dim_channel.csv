@@ -1,0 +1,12 @@
+channel_key,channel_code,channel_name,channel_category,channel_subcategory,is_self_service,is_digital,is_automated,operating_hours,sort_order,is_active
+1,BRANCH_TELLER,Branch Teller,Physical,In-Person,False,False,False,"Mon-Fri 9am-5pm, Sat 9am-1pm",10,True
+2,BRANCH_KIOSK,Branch Self-Service Kiosk,Physical,In-Person,True,False,True,Branch operating hours,20,True
+3,ATM,ATM,Physical,Self-Service,True,False,True,24/7,30,True
+4,DRIVE_THROUGH,Drive-Through,Physical,In-Person,False,False,False,Branch operating hours,40,True
+5,ONLINE,Online Banking,Digital,Web,True,True,True,24/7,50,True
+6,MOBILE,Mobile App,Digital,Mobile,True,True,True,24/7,60,True
+7,PHONE_IVR,Phone Banking (IVR),Digital,Phone,True,True,True,24/7,70,True
+8,PHONE_AGENT,Phone Banking (Agent),Digital,Phone,False,False,False,"Mon-Fri 8am-8pm, Sat 9am-5pm",80,True
+9,INTERNAL,Internal Transfer,Internal,System,True,False,True,24/7,90,True
+10,ACH,ACH Network,Internal,Network,True,False,True,Business days,100,True
+11,WIRE,Wire Transfer Network,Internal,Network,False,False,True,Business days,110,True

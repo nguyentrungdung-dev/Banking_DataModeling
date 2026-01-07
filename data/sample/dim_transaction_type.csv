@@ -1,0 +1,21 @@
+transaction_type_key,transaction_type_code,transaction_type_name,transaction_category,transaction_subcategory,direction,affects_balance,is_fee_generating,is_interest_related,requires_approval,gl_account_code,sort_order,is_active
+1,CASH_DEP,Cash Deposit,Deposit,Cash,C,True,False,False,False,1001,10,True
+2,CHECK_DEP,Check Deposit,Deposit,Check,C,True,False,False,False,1002,20,True
+3,DIRECT_DEP,Direct Deposit,Deposit,Electronic,C,True,False,False,False,1003,30,True
+4,MOBILE_DEP,Mobile Check Deposit,Deposit,Check,C,True,False,False,False,1004,40,True
+5,CASH_WD,Cash Withdrawal,Withdrawal,Cash,D,True,False,False,False,2001,50,True
+6,ATM_WD,ATM Withdrawal,Withdrawal,ATM,D,True,True,False,False,2002,60,True
+7,CHECK_WD,Check Written,Withdrawal,Check,D,True,False,False,False,2003,70,True
+8,WIRE_IN,Incoming Wire Transfer,Transfer,Wire,C,True,True,False,False,3001,80,True
+9,WIRE_OUT,Outgoing Wire Transfer,Transfer,Wire,D,True,True,False,True,3002,90,True
+10,ACH_IN,ACH Credit,Transfer,ACH,C,True,False,False,False,3003,100,True
+11,ACH_OUT,ACH Debit,Transfer,ACH,D,True,False,False,False,3004,110,True
+12,TRANSFER_IN,Internal Transfer In,Transfer,Internal,C,True,False,False,False,3005,120,True
+13,TRANSFER_OUT,Internal Transfer Out,Transfer,Internal,D,True,False,False,False,3006,130,True
+14,BILL_PAY,Bill Payment,Payment,Bill Pay,D,True,False,False,False,4001,140,True
+15,POS,Point of Sale Purchase,Payment,Card,D,True,False,False,False,4002,150,True
+16,ONLINE_PUR,Online Purchase,Payment,Card,D,True,False,False,False,4003,160,True
+17,MONTHLY_FEE,Monthly Maintenance Fee,Fee,Account Fee,D,True,False,False,False,5001,170,True
+18,OVERDRAFT_FEE,Overdraft Fee,Fee,Penalty,D,True,False,False,False,5002,180,True
+19,INT_CREDIT,Interest Credit,Interest,Earned,C,True,False,True,False,6001,190,True
+20,INT_DEBIT,Interest Charge,Interest,Charged,D,True,False,True,False,6002,200,True
